@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中测硕博网 - 国企事业单位招才引智平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF7D00',
+                        primaryLight: '#FFA149',
+                        primaryDark: '#E66A00',
+                        dark: '#333333',
+                        darkBlue: '#1A365D',
+                        lightGray: '#F5F5F5',
+                        mediumGray: '#E0E0E0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .gradient-overlay {
+                background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4));
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-white">
+    <!-- 导航栏 -->
+    <header class="bg-darkBlue text-white">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <!-- 左侧导航 -->
+                <div class="flex items-center space-x-8">
+                    <a href="#" class="flex items-center">
+                        <i class="fa fa-map-marker text-primary mr-1"></i>
+                        <span>全国</span>
+                    </a>
+                    <a href="#" class="hover:text-primary transition-custom">岗位</a>
+                    <a href="#" class="hover:text-primary transition-custom">事业单位招考</a>
+                    <a href="#" class="hover:text-primary transition-custom">服务矩阵</a>
+                    <a href="#" class="hover:text-primary transition-custom">校园招聘</a>
+                    <a href="#" class="hover:text-primary transition-custom">中测猎头</a>
+                    <a href="#" class="hover:text-primary transition-custom">关于我们</a>
+                </div>
+                
+                <!-- 右侧登录注册 -->
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="hover:text-primary transition-custom">登录</a>
+                    <a href="#" class="bg-primary hover:bg-primaryDark text-white px-4 py-2 rounded transition-custom">注册</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- LOGO和搜索栏 -->
+    <section class="bg-lightGray py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <!-- LOGO -->
+                <div class="flex items-center">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/c69343e3a684466f987cb25925dfbbe8~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505110&x-signature=2dAD1U5J11aFJDutWGV1rcLgGPg%3D" alt="中测硕博网" class="h-12 mr-3">
+                    <div>
+                        <h1 class="text-xl font-bold text-darkBlue">中测硕博网</h1>
+                        <p class="text-xs text-gray-600">国企事业单位招才引智平台</p>
+                    </div>
+                </div>
+                
+                <!-- 搜索栏 -->
+                <div class="w-2/3">
+                    <div class="relative">
+                        <input type="text" placeholder="搜索岗位、企业或关键词" class="w-full py-3 px-5 pr-12 rounded-full border border-mediumGray focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                        <button class="absolute right-0 top-0 mt-3 mr-4 text-primary">
+                            <i class="fa fa-search text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主视觉区 -->
+    <section class="relative">
+        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/446b54604ef64473acd4d77b87169ec6~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505134&x-signature=LMifUnpXfkxAzTXjGD%2BcYZzB9U0%3D" alt="国企事业单位" class="w-full h-80 object-cover">
+        <div class="absolute inset-0 gradient-overlay flex items-center">
+            <div class="container mx-auto px-4 flex justify-between items-center">
+                <!-- 左侧内容 -->
+                <div class="text-white max-w-lg">
+                    <h2 class="text-4xl font-bold mb-6">国企事业单位招才引智平台</h2>
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">5000+</p>
+                            <p class="text-sm mt-1">合作企业</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">10万+</p>
+                            <p class="text-sm mt-1">优质岗位</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">50万+</p>
+                            <p class="text-sm mt-1">求职简历</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-primary hover:bg-primaryDark text-white px-6 py-3 rounded-md transition-custom">我要招聘</a>
+                        <a href="#" class="bg-transparent border-2 border-white hover:bg-white hover:text-darkBlue px-6 py-3 rounded-md transition-custom">我要求职</a>
+                    </div>
+                </div>
+                
+                <!-- 右侧登录界面 -->
+                <div class="bg-white rounded-lg shadow-custom p-6 w-80">
+                    <h3 class="text-xl font-bold mb-4 text-center">手机登录</h3>
+                    <form>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">手机号码</label>
+                            <input type="tel" placeholder="请输入手机号码" class="w-full py-2 px-3 border border-mediumGray rounded-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">验证码</label>
+                            <div class="flex space-x-2">
+                                <input type="text" placeholder="请输入验证码" class="flex-1 py-2 px-3 border border-mediumGray rounded-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                                <button type="button" class="bg-primary text-white px-3 py-2 rounded-md whitespace-nowrap">获取验证码</button>
+                            </div>
+                        </div>
+                        <button type="button" class="w-full bg-primary hover:bg-primaryDark text-white py-3 rounded-md transition-custom">登录</button>
+                        <div class="mt-4 text-center text-sm text-gray-600">
+                            <a href="#" class="text-primary hover:underline">忘记密码？</a>
+                            <span class="mx-2">|</span>
+                            <a href="#" class="text-primary hover:underline">注册账号</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门岗位 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">热门岗位</h2>
+            <p class="text-gray-600 mb-8">为您精选最新、最热门的国企事业单位岗位，助您快速找到理想工作</p>
+            
+            <div class="flex">
+                <!-- 左侧行业筛选 -->
+                <div class="w-1/4 pr-6">
+                    <div class="bg-lightGray rounded-lg p-4">
+                        <h3 class="font-bold mb-3">行业筛选</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="industry-btn bg-primary text-white py-2 px-3 rounded-md text-sm">人工智能</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">大数据</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">云计算</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">生物医药</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">新能源</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">集成电路</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">航空航天</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">高端制造</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">金融科技</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">新材料</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">环保技术</button>
+                            <button class="industry-btn bg-white hover:bg-primary/10 py-2 px-3 rounded-md text-sm">更多行业</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧岗位列表 -->
+                <div class="w-3/4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 岗位卡片 1 -->
+                        <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg">高级人工智能算法工程师</h4>
+                                    <p class="text-primary font-bold mt-1">¥25K-40K/月</p>
+                                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                                        <span class="mr-4"><i class="fa fa-building mr-1"></i>中国电子科技集团</span>
+                                        <span><i class="fa fa-map-marker mr-1"></i>北京</span>
+                                    </div>
+                                </div>
+                                <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded">急聘</span>
+                            </div>
+                            <div class="flex flex-wrap mt-3 text-sm text-gray-600">
+                                <span class="mr-3 mb-1"><i class="fa fa-graduation-cap mr-1"></i>硕士及以上</span>
+                                <span class="mr-3 mb-1"><i class="fa fa-briefcase mr-1"></i>3-5年</span>
+                                <span class="mb-1"><i class="fa fa-tag mr-1"></i>人工智能</span>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="企业LOGO" class="h-6 w-6">
+                                    <span class="ml-2 text-sm">国企 | 10000人以上</span>
+                                </div>
+                                <button class="text-primary hover:underline text-sm">立即申请</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 岗位卡片 2 -->
+                        <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg">大数据架构师</h4>
+                                    <p class="text-primary font-bold mt-1">¥20K-35K/月</p>
+                                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                                        <span class="mr-4"><i class="fa fa-building mr-1"></i>中国移动通信集团</span>
+                                        <span><i class="fa fa-map-marker mr-1"></i>上海</span>
+                                    </div>
+                                </div>
+                                <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded">校招</span>
+                            </div>
+                            <div class="flex flex-wrap mt-3 text-sm text-gray-600">
+                                <span class="mr-3 mb-1"><i class="fa fa-graduation-cap mr-1"></i>硕士及以上</span>
+                                <span class="mr-3 mb-1"><i class="fa fa-briefcase mr-1"></i>2-4年</span>
+                                <span class="mb-1"><i class="fa fa-tag mr-1"></i>大数据</span>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="企业LOGO" class="h-6 w-6">
+                                    <span class="ml-2 text-sm">国企 | 10000人以上</span>
+                                </div>
+                                <button class="text-primary hover:underline text-sm">立即申请</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 岗位卡片 3 -->
+                        <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg">云计算工程师</h4>
+                                    <p class="text-primary font-bold mt-1">¥18K-30K/月</p>
+                                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                                        <span class="mr-4"><i class="fa fa-building mr-1"></i>中国电信股份有限公司</span>
+                                        <span><i class="fa fa-map-marker mr-1"></i>广州</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap mt-3 text-sm text-gray-600">
+                                <span class="mr-3 mb-1"><i class="fa fa-graduation-cap mr-1"></i>硕士及以上</span>
+                                <span class="mr-3 mb-1"><i class="fa fa-briefcase mr-1"></i>1-3年</span>
+                                <span class="mb-1"><i class="fa fa-tag mr-1"></i>云计算</span>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="企业LOGO" class="h-6 w-6">
+                                    <span class="ml-2 text-sm">国企 | 10000人以上</span>
+                                </div>
+                                <button class="text-primary hover:underline text-sm">立即申请</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 岗位卡片 4 -->
+                        <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg">生物医药研究员</h4>
+                                    <p class="text-primary font-bold mt-1">¥15K-25K/月</p>
+                                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                                        <span class="mr-4"><i class="fa fa-building mr-1"></i>中国医药集团</span>
+                                        <span><i class="fa fa-map-marker mr-1"></i>北京</span>
+                                    </div>
+                                </div>
+                                <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded">急聘</span>
+                            </div>
+                            <div class="flex flex-wrap mt-3 text-sm text-gray-600">
+                                <span class="mr-3 mb-1"><i class="fa fa-graduation-cap mr-1"></i>博士</span>
+                                <span class="mr-3 mb-1"><i class="fa fa-briefcase mr-1"></i>2年以上</span>
+                                <span class="mb-1"><i class="fa fa-tag mr-1"></i>生物医药</span>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="企业LOGO" class="h-6 w-6">
+                                    <span class="ml-2 text-sm">国企 | 5000-10000人</span>
+                                </div>
+                                <button class="text-primary hover:underline text-sm">立即申请</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 岗位卡片 5 -->
+                        <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg">新能源工程师</h4>
+                                    <p class="text-primary font-bold mt-1">¥16K-28K/月</p>
+                                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                                        <span class="mr-4"><i class="fa fa-building mr-1"></i>国家电网有限公司</span>
+                                        <span><i class="fa fa-map-marker mr-1"></i>南京</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap mt-3 text-sm text-gray-600">
+                                <span class="mr-3 mb-1"><i class="fa fa-graduation-cap mr-1"></i>硕士及以上</span>
+                                <span class="mr-3 mb-1"><i class="fa fa-briefcase mr-1"></i>3-5年</span>
+                                <span class="mb-1"><i class="fa fa-tag mr-1"></i>新能源</span>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="企业LOGO" class="h-6 w-6">
+                                    <span class="ml-2 text-sm">国企 | 10000人以上</span>
+                                </div>
+                                <button class="text-primary hover:underline text-sm">立即申请</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 岗位卡片 6 -->
+                        <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-lg">集成电路设计工程师</h4>
+                                    <p class="text-primary font-bold mt-1">¥22K-38K/月</p>
+                                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                                        <span class="mr-4"><i class="fa fa-building mr-1"></i>华为技术有限公司</span>
+                                        <span><i class="fa fa-map-marker mr-1"></i>深圳</span>
+                                    </div>
+                                </div>
+                                <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded">校招</span>
+                            </div>
+                            <div class="flex flex-wrap mt-3 text-sm text-gray-600">
+                                <span class="mr-3 mb-1"><i class="fa fa-graduation-cap mr-1"></i>硕士及以上</span>
+                                <span class="mr-3 mb-1"><i class="fa fa-briefcase mr-1"></i>1-3年</span>
+                                <span class="mb-1"><i class="fa fa-tag mr-1"></i>集成电路</span>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="企业LOGO" class="h-6 w-6">
+                                    <span class="ml-2 text-sm">国企 | 10000人以上</span>
+                                </div>
+                                <button class="text-primary hover:underline text-sm">立即申请</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 分页 -->
+                    <div class="flex justify-center mt-8">
+                        <nav class="inline-flex rounded-md shadow">
+                            <a href="#" class="py-2 px-4 bg-white border border-mediumGray rounded-l-md hover:bg-lightGray">上一页</a>
+                            <a href="#" class="py-2 px-4 bg-primary text-white border border-primary">1</a>
+                            <a href="#" class="py-2 px-4 bg-white border border-mediumGray hover:bg-lightGray">2</a>
+                            <a href="#" class="py-2 px-4 bg-white border border-mediumGray hover:bg-lightGray">3</a>
+                            <a href="#" class="py-2 px-4 bg-white border border-mediumGray hover:bg-lightGray">4</a>
+                            <a href="#" class="py-2 px-4 bg-white border border-mediumGray hover:bg-lightGray">5</a>
+                            <a href="#" class="py-2 px-4 bg-white border border-mediumGray rounded-r-md hover:bg-lightGray">下一页</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作企业 -->
+    <section class="py-12 bg-lightGray">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">合作企业</h2>
+            <p class="text-gray-600 mb-8">我们与众多知名国企事业单位建立了长期稳定的合作关系，为求职者提供优质的就业机会</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- 企业LOGO 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="中国能源企业" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="公共卫生局" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="交通局" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="教育发展中心" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="环保局" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="城市规划局" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 7 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="文化遗产局" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 8 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="基础集团" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 9 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="大桥建设集团" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 10 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="中国能源企业" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 11 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="公共卫生局" class="h-12">
+                </div>
+                
+                <!-- 企业LOGO 12 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom flex items-center justify-center hover-scale">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b287bb90e49647ceb833ab4239958ea1~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505163&x-signature=pRXJHbk0wm30KOLd9A669igg5NY%3D" alt="交通局" class="h-12">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 事业单位招考 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">事业单位招考</h2>
+            <p class="text-gray-600 mb-8">最新国内事业单位招考信息发布，及时掌握招聘动态</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 招考信息 1 -->
+                <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg">2025年中央国家机关公开遴选和公开选调公务员公告</h4>
+                        <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded">最新</span>
+                    </div>
+                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                        <span class="mr-4"><i class="fa fa-building mr-1"></i>中央组织部</span>
+                        <span><i class="fa fa-calendar mr-1"></i>2025-07-15</span>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <p>报名时间：2025年7月20日至7月26日</p>
+                        <p>考试时间：2025年8月15日</p>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                        <span class="text-sm text-gray-600"><i class="fa fa-map-marker mr-1"></i>全国</span>
+                        <a href="#" class="text-primary hover:underline text-sm">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 招考信息 2 -->
+                <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg">2025年国家卫生健康委员会直属事业单位招聘公告</h4>
+                        <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded">最新</span>
+                    </div>
+                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                        <span class="mr-4"><i class="fa fa-building mr-1"></i>国家卫生健康委员会</span>
+                        <span><i class="fa fa-calendar mr-1"></i>2025-07-12</span>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <p>报名时间：2025年7月15日至7月25日</p>
+                        <p>考试时间：2025年8月10日</p>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                        <span class="text-sm text-gray-600"><i class="fa fa-map-marker mr-1"></i>北京</span>
+                        <a href="#" class="text-primary hover:underline text-sm">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 招考信息 3 -->
+                <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg">2025年教育部直属事业单位公开招聘工作人员公告</h4>
+                    </div>
+                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                        <span class="mr-4"><i class="fa fa-building mr-1"></i>教育部</span>
+                        <span><i class="fa fa-calendar mr-1"></i>2025-07-10</span>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <p>报名时间：2025年7月12日至7月22日</p>
+                        <p>考试时间：2025年8月5日</p>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                        <span class="text-sm text-gray-600"><i class="fa fa-map-marker mr-1"></i>北京</span>
+                        <a href="#" class="text-primary hover:underline text-sm">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 招考信息 4 -->
+                <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg">2025年科学技术部直属事业单位公开招聘公告</h4>
+                    </div>
+                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                        <span class="mr-4"><i class="fa fa-building mr-1"></i>科学技术部</span>
+                        <span><i class="fa fa-calendar mr-1"></i>2025-07-08</span>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <p>报名时间：2025年7月10日至7月20日</p>
+                        <p>考试时间：2025年8月2日</p>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                        <span class="text-sm text-gray-600"><i class="fa fa-map-marker mr-1"></i>北京</span>
+                        <a href="#" class="text-primary hover:underline text-sm">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 招考信息 5 -->
+                <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg">2025年自然资源部直属事业单位公开招聘公告</h4>
+                    </div>
+                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                        <span class="mr-4"><i class="fa fa-building mr-1"></i>自然资源部</span>
+                        <span><i class="fa fa-calendar mr-1"></i>2025-07-05</span>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <p>报名时间：2025年7月8日至7月18日</p>
+                        <p>考试时间：2025年7月30日</p>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                        <span class="text-sm text-gray-600"><i class="fa fa-map-marker mr-1"></i>北京</span>
+                        <a href="#" class="text-primary hover:underline text-sm">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 招考信息 6 -->
+                <div class="bg-white border border-mediumGray rounded-lg p-4 hover-scale">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg">2025年生态环境部直属事业单位公开招聘公告</h4>
+                    </div>
+                    <div class="flex items-center mt-2 text-sm text-gray-600">
+                        <span class="mr-4"><i class="fa fa-building mr-1"></i>生态环境部</span>
+                        <span><i class="fa fa-calendar mr-1"></i>2025-07-03</span>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <p>报名时间：2025年7月5日至7月15日</p>
+                        <p>考试时间：2025年7月28日</p>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-mediumGray flex justify-between items-center">
+                        <span class="text-sm text-gray-600"><i class="fa fa-map-marker mr-1"></i>北京</span>
+                        <a href="#" class="text-primary hover:underline text-sm">查看详情</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 查看更多按钮 -->
+            <div class="flex justify-center mt-8">
+                <a href="#" class="bg-white border border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-md transition-custom">查看更多招考信息</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务矩阵 -->
+    <section class="py-12 bg-lightGray">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">服务矩阵</h2>
+            <p class="text-gray-600 mb-8">我们提供全方位的人力资源服务，满足企业和求职者的多样化需求</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 服务项目 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-user-tie text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">中测猎头</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">为企业提供中高端人才寻访、评估、推荐等一站式猎头服务，专注于为国企事业单位寻访高层次人才。</p>
+                </div>
+                
+                <!-- 服务项目 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-users text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">招聘外包</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">提供从招聘需求分析、职位发布、简历筛选、面试组织到录用通知的全流程招聘外包服务，帮助企业降低招聘成本。</p>
+                </div>
+                
+                <!-- 服务项目 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-handshake-o text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">劳务派遣</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">为企业提供灵活的用工解决方案，包括人员招聘、劳动合同签订、薪酬福利发放、社会保险缴纳等全方位服务。</p>
+                </div>
+                
+                <!-- 服务项目 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-shield text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">风险外包</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">提供人力资源风险管理服务，包括劳动法律咨询、规章制度建设、劳动争议处理等，帮助企业规避用工风险。</p>
+                </div>
+                
+                <!-- 服务项目 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-graduation-cap text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">校园招聘</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">为企业提供校园招聘整体解决方案，包括校园宣讲会组织、简历收集与筛选、笔试面试安排等全流程服务。</p>
+                </div>
+                
+                <!-- 服务项目 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-video-camera text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">中测直播服务</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">提供线上招聘直播服务，包括企业宣讲、职位介绍、在线互动等，帮助企业高效触达目标人才。</p>
+                </div>
+                
+                <!-- 服务项目 7 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-comments text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">中测咨询</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">提供人力资源管理咨询服务，包括组织架构设计、薪酬体系构建、绩效考核体系建立等专业咨询服务。</p>
+                </div>
+                
+                <!-- 服务项目 8 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-map-marker text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">地方招才引智</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">为地方政府和园区提供招才引智整体解决方案，包括人才政策制定、高层次人才引进、人才项目对接等服务。</p>
+                </div>
+                
+                <!-- 服务项目 9 -->
+                <div class="bg-white p-6 rounded-lg shadow-custom hover-scale">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 p-3 rounded-full mr-4">
+                            <i class="fa fa-search text-primary text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">社会化背调服务</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">提供专业的员工背景调查服务，包括学历验证、工作经历核实、职业资格认证、犯罪记录查询等，帮助企业降低用人风险。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分领域招聘 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6">分领域招聘</h2>
+            <p class="text-gray-600 mb-8">针对不同领域的专业人才需求，提供精准的招聘服务</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 领域 1 -->
+                <div class="bg-white border border-mediumGray rounded-lg overflow-hidden hover-scale">
+                    <div class="h-40 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-university text-primary text-5xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">高校招聘</h3>
+                        <p class="text-gray-600 text-sm mb-4">为高等院校提供教师、研究人员等人才招聘服务，涵盖理、工、文、法、医等多个学科领域。</p>
+                        <a href="#" class="text-primary hover:underline text-sm">查看更多 <i class="fa fa-angle-right ml-1"></i></a>
+                    </div>
+                </div>
+                
+                <!-- 领域 2 -->
+                <div class="bg-white border border-mediumGray rounded-lg overflow-hidden hover-scale">
+                    <div class="h-40 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-flask text-primary text-5xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">科研院所招聘</h3>
+                        <p class="text-gray-600 text-sm mb-4">为科研院所、实验室等机构提供科研人员、技术人员等招聘服务，助力科研创新发展。</p>
+                        <a href="#" class="text-primary hover:underline text-sm">查看更多 <i class="fa fa-angle-right ml-1"></i></a>
+                    </div>
+                </div>
+                
+                <!-- 领域 3 -->
+                <div class="bg-white border border-mediumGray rounded-lg overflow-hidden hover-scale">
+                    <div class="h-40 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-heartbeat text-primary text-5xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">医疗卫生招聘</h3>
+                        <p class="text-gray-600 text-sm mb-4">为医院、医疗机构等提供医生、护士、医学研究人员等招聘服务，保障医疗健康事业发展。</p>
+                        <a href="#" class="text-primary hover:underline text-sm">查看更多 <i class="fa fa-angle-right ml-1"></i></a>
+                    </div>
+                </div>
+                
+                <!-- 领域 4 -->
+                <div class="bg-white border border-mediumGray rounded-lg overflow-hidden hover-scale">
+                    <div class="h-40 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-book text-primary text-5xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">博士后招聘</h3>
+                        <p class="text-gray-600 text-sm mb-4">为博士后科研流动站、工作站提供博士后研究人员招聘服务，促进高层次人才培养。</p>
+                        <a href="#" class="text-primary hover:underline text-sm">查看更多 <i class="fa fa-angle-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 求职者加入我们 -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="relative rounded-lg overflow-hidden">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/6e6604a4c0d04c8687a093cd119c777f~tplv-a9rns2rl98-image.image?rcl=202509151311065FA12068274D4A2850A7&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760505160&x-signature=4U%2B4Y3pVJHj51V8Dqey1kHpLTJo%3D" alt="求职者加入我们" class="w-full h-80 object-cover">
+                <div class="absolute inset-0 bg-primary/80 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h2 class="text-3xl font-bold mb-4">求职者加入我们，开启职业新篇章</h2>
+                        <p class="text-lg mb-6">与国企事业单位共同成长，实现职业理想</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="bg-white text-primary hover:bg-lightGray px-6 py-3 rounded-md transition-custom">立即注册</a>
+                            <a href="#" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary px-6 py-3 rounded-md transition-custom">浏览岗位</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-darkBlue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 关于我们 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">关于我们</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">公司简介</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">发展历程</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">企业文化</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">资质荣誉</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 服务支持 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">服务支持</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">帮助中心</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">常见问题</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">用户协议</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">隐私政策</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-custom">意见反馈</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 关注我们 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">关注我们</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="bg-white/10 hover:bg-primary w-10 h-10 rounded-full flex items-center justify-center transition-custom">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 hover:bg-primary w-10 h-10 rounded-full flex items-center justify-center transition-custom">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 hover:bg-primary w-10 h-10 rounded-full flex items-center justify-center transition-custom">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 hover:bg-primary w-10 h-10 rounded-full flex items-center justify-center transition-custom">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-300">扫描二维码关注公众号</p>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-300">北京市朝阳区建国门外大街甲6号SK大厦A座25层</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-primary mr-3"></i>
+                            <span class="text-gray-300">400-888-8888</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-300">contact@zhongce.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-clock-o text-primary mr-3"></i>
+                            <span class="text-gray-300">周一至周五 9:00-18:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-gray-300">© 2025 中测硕博网 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 右侧浮动咨询窗口 -->
+    <div id="chatWidget" class="fixed right-4 bottom-4 z-50">
+        <!-- 展开/收起按钮 -->
+        <button id="toggleChat" class="bg-primary hover:bg-primaryDark text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-custom">
+            <i class="fa fa-comments text-xl"></i>
+        </button>
+        
+        <!-- 聊天窗口 -->
+        <div id="chatWindow" class="hidden absolute bottom-16 right-0 bg-white rounded-lg shadow-xl w-80 overflow-hidden">
+            <!-- 聊天头部 -->
+            <div class="bg-primary text-white p-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold">欢迎咨询</h3>
+                    <button id="closeChat" class="text-white hover:text-gray-200">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <p class="text-sm mt-1">在线客服将为您解答疑问</p>
+            </div>
+            
+            <!-- 聊天内容区 -->
+            <div class="p-4 h-64 overflow-y-auto bg-lightGray">
+                <div class="flex mb-4">
+                    <div class="bg-primary text-white rounded-lg py-2 px-4 max-w-[80%]">
+                        <p>您好！欢迎访问中测硕博网，请问有什么可以帮助您的？</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 聊天输入区 -->
+            <div class="p-4 border-t border-mediumGray">
+                <div class="flex">
+                    <input type="text" placeholder="请输入您的问题..." class="flex-1 py-2 px-3 border border-mediumGray rounded-l-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <button class="bg-primary hover:bg-primaryDark text-white py-2 px-4 rounded-r-md transition-custom">
+                        <i class="fa fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex justify-between mt-2 text-xs text-gray-500">
+                    <span>24小时在线服务</span>
+                    <span>客服热线：400-888-8888</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 行业筛选按钮点击事件
+        document.querySelectorAll('.industry-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 移除所有按钮的选中状态
+                document.querySelectorAll('.industry-btn').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('bg-white', 'hover:bg-primary/10');
+                });
+                
+                // 添加当前按钮的选中状态
+                this.classList.remove('bg-white', 'hover:bg-primary/10');
+                this.classList.add('bg-primary', 'text-white');
+                
+                // 这里可以添加实际的筛选逻辑
+                const industry = this.textContent;
+                console.log(`筛选行业: ${industry}`);
+                
+                // 模拟筛选效果，实际应用中应该根据选择的行业更新岗位列表
+                alert(`已选择行业: ${industry}，岗位列表已更新`);
+            });
+        });
+        
+        // 聊天窗口展开/收起功能
+        const toggleChat = document.getElementById('toggleChat');
+        const closeChat = document.getElementById('closeChat');
+        const chatWindow = document.getElementById('chatWindow');
+        
+        toggleChat.addEventListener('click', function() {
+            chatWindow.classList.toggle('hidden');
+        });
+        
+        closeChat.addEventListener('click', function() {
+            chatWindow.classList.add('hidden');
+        });
+        
+        // 模拟AI职位匹配推荐系统
+        function aiJobRecommendation() {
+            // 模拟用户浏览行为
+            const userBehavior = {
+                viewedJobs: ['高级人工智能算法工程师', '大数据架构师', '云计算工程师'],
+                searchKeywords: ['人工智能', '大数据', '算法'],
+                locationPreference: '北京'
+            };
+            
+            // 模拟AI分析并推荐职位
+            const recommendedJobs = [
+                {
+                    title: 'AI算法研究员',
+                    company: '中国科学院自动化研究所',
+                    salary: '¥28K-45K/月',
+                    location: '北京'
+                },
+                {
+                    title: '机器学习工程师',
+                    company: '百度研究院',
+                    salary: '¥26K-40K/月',
+                    location: '北京'
+                },
+                {
+                    title: '数据科学家',
+                    company: '腾讯科技',
+                    salary: '¥25K-38K/月',
+                    location: '北京'
+                }
+            ];
+            
+            // 在控制台输出AI推荐结果
+            console.log('=== AI职位匹配推荐结果 ===');
+            recommendedJobs.forEach((job, index) => {
+                console.log(`${index + 1}. ${job.title} - ${job.company}`);
+                console.log(`   薪资: ${job.salary} | 地点: ${job.location}`);
+            });
+            
+            return recommendedJobs;
+        }
+        
+        // 页面加载完成后执行AI推荐
+        window.addEventListener('load', function() {
+            // 执行AI职位推荐
+            const recommendations = aiJobRecommendation();
+            
+            // 可以在这里添加将推荐结果显示在页面上的逻辑
+            // 例如，在热门岗位区域添加一个"AI推荐"标签
+            const aiTags = document.querySelectorAll('.industry-btn');
+            if (aiTags.length > 0) {
+                const aiTag = document.createElement('button');
+                aiTag.className = 'industry-btn bg-blue-600 text-white py-2 px-3 rounded-md text-sm';
+                aiTag.innerHTML = '<i class="fa fa-robot mr-1"></i>AI推荐';
+                aiTag.addEventListener('click', function() {
+                    alert('AI推荐职位已为您筛选完成');
+                });
+                
+                const parentElement = aiTags[0].parentElement;
+                parentElement.appendChild(aiTag);
+            }
+        });
+    </script>
+</body>
+</html>
